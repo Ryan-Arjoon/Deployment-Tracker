@@ -92,12 +92,31 @@ public class DeploymentController{
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Deployment> updateDeployment(@PathVariable Long id, @Valid @RequestBody Deployment deployment){
+    public ResponseEntity<DeploymentResponse> updateDeployment(@PathVariable Long id, @Valid @RequestBody UpdateDeploymentRequest request){
 
+
+        Deployment deployment = new Deployment(
+            null,
+            request.getApplicationName(),
+            request.getEnviornment(),
+            request.getVersion(),
+            request.getStatus()
+        );
+        
         Optional<Deployment> updated = deploymentService.updateDeployment(id, deployment);
 
         if (updated.isPresent()){
-            return ResponseEntity.ok(updated.get());
+            
+            Deployment d = updated.get();
+            DeploymentResponse response = new DeploymentResponse(
+                d.getId(),
+                d.getApplicationName(),
+                d.getEnviornment(),
+                d.getVersion(),
+                d.getStatus()
+            );
+            
+            return ResponseEntity.ok(response);
         }
 
         return ResponseEntity.notFound().build();

@@ -44,7 +44,13 @@ public class DeploymentService{
             return Optional.empty();
         }
 
-        updatedDeployment.setId(id);
-        return Optional.of(deploymentRepository.save(updatedDeployment));
+        Deployment deployment = existingDeployment.get();
+
+        deployment.setApplicationName(updatedDeployment.getApplicationName());
+        deployment.setEnviornment(updatedDeployment.getEnviornment());
+        deployment.setVersion(updatedDeployment.getVersion());
+        deployment.setStatus(updatedDeployment.getStatus());
+
+        return Optional.of(deploymentRepository.save(deployment));
     }
 }
