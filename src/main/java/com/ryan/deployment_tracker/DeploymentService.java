@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class DeploymentService{
@@ -22,35 +23,31 @@ public class DeploymentService{
         return deploymentRepository.save(deployment);
     }
 
-    public Optional<Deployment> getDeploymentById(Long id){
-        return deploymentRepository.findById(id);
+    public Deployment getDeploymentById(Long id){
+        return deploymentRepository.findById(id)
+            .orElseThrow(() -> new DeploymentNotFoundException(id));
     }
 
-    public boolean deleteDeployment(Long id){
+    public void deleteDeployment(Long id){
 
         if (!deploymentRepository.existsById(id)){
-            return false;
+            throw new DeploymentNotFoundException(id);
         }
 
         deploymentRepository.deleteById(id);
-        return true;
     }
 
-    public Optional<Deployment> updateDeployment(Long id, Deployment updatedDeployment){
+    @Transactional
+    public Deployment updateDeployment(Long id, Deployment updatedDeployment){
         
-        Optional<Deployment> existingDeployment = deploymentRepository.findById(id);
-
-        if (existingDeployment.isEmpty()){
-            return Optional.empty();
-        }
-
-        Deployment deployment = existingDeployment.get();
+        Deployment deployment = deploymentRepository.findById(id)
+            .orElseThrow(() -> new DeploymentNotFoundException(id));
 
         deployment.setApplicationName(updatedDeployment.getApplicationName());
         deployment.setEnviornment(updatedDeployment.getEnviornment());
         deployment.setVersion(updatedDeployment.getVersion());
         deployment.setStatus(updatedDeployment.getStatus());
 
-        return Optional.of(deploymentRepository.save(deployment));
+        return deploymentRepository.save(deployment);
     }
 }
