@@ -59,11 +59,8 @@ public class DeploymentController{
 
     @GetMapping("/{id}")
     public ResponseEntity<DeploymentResponse> getDeploymentById(@PathVariable Long id){
-        Optional<Deployment> deployment = deploymentService.getDeploymentById(id);
-
-        if (deployment.isPresent()){
             
-            Deployment d = deployment.get();
+            Deployment d = deploymentService.getDeploymentById(id);
 
             DeploymentResponse response = new DeploymentResponse(
                 d.getId(),
@@ -74,21 +71,13 @@ public class DeploymentController{
             );
 
             return ResponseEntity.ok(response);
-        }
-
-        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteDeployment(@PathVariable Long id){
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteDeployment(@PathVariable Long id){
 
-        boolean deleted = deploymentService.deleteDeployment(id);
-
-        if (deleted){
-            return ResponseEntity.noContent().build();
-        }
-
-        return ResponseEntity.notFound().build();
+        deploymentService.deleteDeployment(id);
     }
 
     @PutMapping("/{id}")
@@ -103,22 +92,16 @@ public class DeploymentController{
             request.getStatus()
         );
         
-        Optional<Deployment> updated = deploymentService.updateDeployment(id, deployment);
-
-        if (updated.isPresent()){
+        Deployment updated = deploymentService.updateDeployment(id, deployment);
             
-            Deployment d = updated.get();
-            DeploymentResponse response = new DeploymentResponse(
-                d.getId(),
-                d.getApplicationName(),
-                d.getEnviornment(),
-                d.getVersion(),
-                d.getStatus()
-            );
+        DeploymentResponse response = new DeploymentResponse(
+            updated.getId(),
+            updated.getApplicationName(),
+            updated.getEnviornment(),
+            updated.getVersion(),
+            updated.getStatus()
+        );
             
-            return ResponseEntity.ok(response);
-        }
-
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(response);
     }
 }
