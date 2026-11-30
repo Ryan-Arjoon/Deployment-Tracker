@@ -11,6 +11,7 @@ import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
 public class DeploymentServiceTest{
@@ -51,5 +52,91 @@ public class DeploymentServiceTest{
         assertEquals("Test-app", result.get(0).getApplicationName());
 
         verify(deploymentRepository).findAll();
+    }
+
+    @Test
+    void shouldGetDeploymentById() {
+        
+        Deployment deployment = new Deployment(
+            1L, "Test-app", "development", "1.0.0", "SUCCESS"
+        );
+
+        when(deploymentRepository.findById(1L)).thenReturn(Optional.of(deployment));
+
+        Deployment result = deploymentService.getDeploymentById(1L);
+
+        assertEquals("Test-app", result.getApplicationName());
+        verify(deploymentRepository).findById(1l);
+    }
+
+    @Test
+    void shouldThrowExceptionDeploymentNotFound() {
+
+        when(deploymentRepository.findById(1l)).thenReturn(Optional.empty());
+
+        assertThrows(
+            DeploymentNotFoundException.class, () -> deploymentService.getDeploymentById(1l)
+        );
+    }
+
+    @Test
+    void shouldDeleteDeployment() {
+
+        when(deploymentRepository.existsById(1L)).thenReturn(true);
+
+        deploymentService.deleteDeployment(1L);
+
+        verify(deploymentRepository).existsById(1L);
+        verify(deploymentRepository).deleteById(1L);
+    }
+
+    @Test
+    void shouldThrowExceptionWhenDeletingNonExistentDeployment() {
+
+        when(deploymentRepository.existsById(1L)).thenReturn(false);
+
+        assertThrows(
+            DeploymentNotFoundException.class, () -> deploymentService.deleteDeployment(1L)
+        );
+
+        verify(deploymentRepository, never()).deleteById(1L);
+    }
+
+    @Test
+    void shouldUpdateDeployment() {
+
+        Deployment existing = new Deployment(
+            1L, "Old-app", "devleopment", "1.0.0", "SUCCESS"
+        );
+
+        Deployment updated = new Deployment(
+            null, "New-app", "production", "2.0.0", "SUCCESS"
+        );
+
+        when(deploymentRepository.findById(1L)).thenReturn(Optional.of(existing));
+
+        when(deploymentRepository.save(existing)).thenReturn(existing);
+
+        Deployment result = deploymentService.updateDeployment(1L, updated);
+
+        assertEquals("New-app", result.getApplicationName());
+        assertEquals("production", result.getEnviornment());
+        assertEquals("2.0.0", result.getVersion());
+
+        verify(deploymentRepository).save(existing);
+    }
+
+    @Test
+    void shouldThrowExceptionWhenUpdatingNonExistentDeployment() {
+
+        Deployment updated = new Deployment(
+            null, "New-app", "production", "2.0.0", "SUCCESS"
+        );
+
+        when(deploymentRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(DeploymentNotFoundException.class, () -> deploymentService.updateDeployment(1L, updated));
+
+        verify(deploymentRepository, never()).save(any(Deployment.class));
     }
 }
