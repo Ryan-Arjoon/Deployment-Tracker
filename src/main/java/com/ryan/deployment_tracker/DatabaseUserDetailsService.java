@@ -16,14 +16,14 @@ public class DatabaseUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUserName(String username) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
         AppUser appUser = appUserRepository.findByUsername(username)
             .orElseThrow( () -> new UsernameNotFoundException("User not found"));
 
         return User.builder()
-            .username(appUser.getUsername)
-            .password(appUser.getPassword)
+            .username(appUser.getUsername())
+            .password(appUser.getPassword())
             .roles(appUser.getRole())
             .build();
     }
