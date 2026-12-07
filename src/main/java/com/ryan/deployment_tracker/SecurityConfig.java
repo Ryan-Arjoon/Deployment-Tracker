@@ -31,6 +31,8 @@ public class SecurityConfig {
                     .hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/deployments/**")
                     .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/auth/register")
+                    .permitAll()
                 .anyRequest().authenticated()
             )
             .httpBasic(Customizer.withDefaults());
