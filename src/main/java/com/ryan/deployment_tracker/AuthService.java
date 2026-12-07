@@ -17,7 +17,7 @@ public class AuthService{
     public void registerUser(RegisterUserRequest request){
 
         if (appUserRepository.findByUsername(request.getUsername()).isPresent()){
-            throw new IllegalArgumentException("Username already exists");
+            throw new UsernameAlreadyExistsException("Username already exists");
         }
 
         AppUser user = new AppUser();
