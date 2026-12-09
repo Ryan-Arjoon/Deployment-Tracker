@@ -1,4 +1,4 @@
-package com.ryan.deployment_tracker;
+package com.ryan.deployment_tracker.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

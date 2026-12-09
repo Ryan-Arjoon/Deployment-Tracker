@@ -1,4 +1,4 @@
-package com.ryan.deployment_tracker;
+package com.ryan.deployment_tracker.exception;
 
 public class UsernameAlreadyExistsException extends RuntimeException{
 

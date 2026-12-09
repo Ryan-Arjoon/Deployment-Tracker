@@ -1,4 +1,7 @@
-package com.ryan.deployment_tracker;
+package com.ryan.deployment_tracker.security;
+
+import com.ryan.deployment_tracker.repository.AppUserRepository;
+import com.ryan.deployment_tracker.entity.AppUser;
 
 import org.springframework.stereotype.Service;
 import org.springframework.security.core.userdetails.User;
