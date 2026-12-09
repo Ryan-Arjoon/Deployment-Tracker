@@ -1,4 +1,4 @@
-package com.ryan.deployment_tracker;
+package com.ryan.deployment_tracker.dto;
 
 public class DeploymentResponse{
 

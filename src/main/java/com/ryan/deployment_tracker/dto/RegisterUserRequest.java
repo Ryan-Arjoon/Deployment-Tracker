@@ -1,4 +1,4 @@
-package com.ryan.deployment_tracker;
+package com.ryan.deployment_tracker.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

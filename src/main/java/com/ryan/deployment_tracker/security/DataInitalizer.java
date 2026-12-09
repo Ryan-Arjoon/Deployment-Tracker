@@ -1,4 +1,7 @@
-package com.ryan.deployment_tracker;
+package com.ryan.deployment_tracker.security;
+
+import com.ryan.deployment_tracker.repository.AppUserRepository;
+import com.ryan.deployment_tracker.entity.AppUser;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;

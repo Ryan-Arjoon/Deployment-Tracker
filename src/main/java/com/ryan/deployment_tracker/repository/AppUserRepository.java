@@ -1,8 +1,10 @@
-package com.ryan.deployment_tracker;
+package com.ryan.deployment_tracker.repository;
+
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Optional;
+import com.ryan.deployment_tracker.entity.AppUser;
 
 public interface AppUserRepository extends JpaRepository<AppUser, Long> {
 
