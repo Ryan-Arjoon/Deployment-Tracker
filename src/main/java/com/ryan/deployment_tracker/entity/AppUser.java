@@ -4,6 +4,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import java.util.List;
+import java.util.ArrayList;
 
 @Entity
 public class AppUser {
@@ -17,6 +20,9 @@ public class AppUser {
     private String password;
 
     private String role;
+
+    @OneToMany(mappedBy="user")
+    private List<Deployment> deployments = new ArrayList<>();
 
     public AppUser(){
 
