@@ -4,7 +4,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
 
 @Entity
 public class Deployment{
@@ -24,6 +27,10 @@ public class Deployment{
 
     @NotBlank
     private String status;
+
+    @ManyToOne
+    @JoinColumn(name="user_id")
+    private AppUser user;
     
     //Initalize object
     public Deployment(Long id, String applicationName, String enviornment, String version, String status){
