@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
@@ -24,6 +26,10 @@ public class Deployment{
 
     @NotBlank
     private String status;
+
+    @ManyToOne
+    @JoinColumn(name="user_id")
+    private AppUser user;
     
     //Initalize object
     public Deployment(Long id, String applicationName, String enviornment, String version, String status){
@@ -59,6 +65,10 @@ public class Deployment{
         return status;
     }
 
+    public AppUser getUser(){
+        return user;
+    }
+
     //Setters
     public void setId(Long id){
         this.id = id;
@@ -78,5 +88,9 @@ public class Deployment{
 
     public void setStatus(String status){
         this.status = status;
+    }
+
+    public void setUser(AppUser user){
+        this.user = user;
     }
 }
