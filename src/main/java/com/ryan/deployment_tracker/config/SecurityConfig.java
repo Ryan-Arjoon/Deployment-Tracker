@@ -26,7 +26,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/deployments", "/deployments/**")
                     .hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.POST, "/deployments")
-                    .hasRole("USER", "ADMIN")
+                    .hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/deployments/**")
                     .hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/deployments/**")
