@@ -11,14 +11,34 @@ import org.springframework.security.test.context.support.WithMockUser;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+
+import org.junit.jupiter.api.BeforeEach;
+import com.ryan.deployment_tracker.entity.AppUser;
+import com.ryan.deployment_tracker.repository.AppUserRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@WithMockUser(roles="ADMIN")
+@WithMockUser(username = "admin", roles = "ADMIN")
 class DeploymentControllerTest{
 
     @Autowired
     MockMvc mockMvc;
+
+    @Autowired
+    private AppUserRepository appUserRepository;
+
+    @BeforeEach
+    void setup() {
+        if (appUserRepository.findByUsername("admin").isEmpty()) {
+            AppUser admin = new AppUser();
+            admin.setUsername("admin");
+            admin.setPassword("password123");
+            admin.setRole("ADMIN");
+
+            appUserRepository.save(admin);
+        }
+    }
 
     @Test
     void shouldCreateDeployment() throws Exception{
@@ -32,6 +52,7 @@ class DeploymentControllerTest{
             """;
 
             mockMvc.perform(post("/deployments")
+                .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(deploymentJson))
                 .andExpect(status().isCreated())
@@ -51,6 +72,7 @@ class DeploymentControllerTest{
             }""";
 
         mockMvc.perform(post("/deployments")
+            .with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(deploymentJson))
             .andExpect(status().isBadRequest());
