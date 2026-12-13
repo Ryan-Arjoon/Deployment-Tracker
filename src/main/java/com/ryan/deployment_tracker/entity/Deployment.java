@@ -65,6 +65,10 @@ public class Deployment{
         return status;
     }
 
+    public AppUser getUser(){
+        return user;
+    }
+
     //Setters
     public void setId(Long id){
         this.id = id;
