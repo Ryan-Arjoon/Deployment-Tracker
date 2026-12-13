@@ -3,6 +3,10 @@ package com.ryan.deployment_tracker.service;
 import com.ryan.deployment_tracker.repository.DeploymentRepository;
 import com.ryan.deployment_tracker.entity.Deployment;
 import com.ryan.deployment_tracker.exception.DeploymentNotFoundException;
+import com.ryan.deployment_tracker.repository.AppUserRepository;
+import com.ryan.deployment_tracker.entity.AppUser;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,9 +18,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class DeploymentService{
     
     private final DeploymentRepository deploymentRepository;
+    private final AppUserRepository appUserRepository;
 
-    public DeploymentService(DeploymentRepository deploymentRepository){
+    public DeploymentService(DeploymentRepository deploymentRepository, AppUserRepository appUserRepository){
         this.deploymentRepository = deploymentRepository;
+        this.appUserRepository = appUserRepository;
     }
 
     public List<Deployment> getAllDeployments(){
@@ -24,6 +30,16 @@ public class DeploymentService{
     }
 
     public Deployment createDeployment(Deployment deployment){
+        
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        String username = authentication.getName();
+
+        AppUser user = appUserRepository.findByUsername(username)
+            .orElseThrow( () -> new RuntimeException("User not found"));
+
+        deployment.setUser(user);
+
         return deploymentRepository.save(deployment);
     }
 
