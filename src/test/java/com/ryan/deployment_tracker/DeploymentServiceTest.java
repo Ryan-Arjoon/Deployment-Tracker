@@ -77,18 +77,26 @@ public class DeploymentServiceTest{
     @Test
     void shouldGetAllDeployments() {
 
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_USER"))
+            )
+        );
+
         Deployment deployment = new Deployment(
             1L, "Test-app", "development", "1.0.0", "SUCCESS"
         );
 
-        when(deploymentRepository.findAll()).thenReturn(List.of(deployment));
+        when(deploymentRepository.findByUserUsername("testuser")).thenReturn(List.of(deployment));
 
         List<Deployment> result = deploymentService.getAllDeployments();
 
         assertEquals(1, result.size());
         assertEquals("Test-app", result.get(0).getApplicationName());
 
-        verify(deploymentRepository).findAll();
+        verify(deploymentRepository).findByUserUsername("testuser");
     }
 
     @Test
