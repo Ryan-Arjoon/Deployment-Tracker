@@ -50,7 +50,7 @@ public class DeploymentController{
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Deployment createDeployment(@Valid @RequestBody CreateDeploymentRequest request){
+    public DeploymentResponse createDeployment(@Valid @RequestBody CreateDeploymentRequest request){
         
         Deployment deployment = new Deployment(
             null,
@@ -60,7 +60,15 @@ public class DeploymentController{
             request.getStatus()
         );
 
-        return deploymentService.createDeployment(deployment);
+        Deployment saved = deploymentService.createDeployment(deployment);
+
+        return new DeploymentResponse(
+            saved.getId(),
+            saved.getApplicationName(),
+            saved.getEnviornment(),
+            saved.getVersion(),
+            saved.getStatus()
+        );
     }
 
     @GetMapping("/{id}")
