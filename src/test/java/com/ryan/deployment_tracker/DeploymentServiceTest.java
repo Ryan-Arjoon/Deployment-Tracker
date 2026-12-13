@@ -20,17 +20,44 @@ import com.ryan.deployment_tracker.exception.DeploymentNotFoundException;
 import com.ryan.deployment_tracker.repository.DeploymentRepository;
 import com.ryan.deployment_tracker.service.DeploymentService;
 
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.junit.jupiter.api.AfterEach;
+
+import com.ryan.deployment_tracker.entity.AppUser;
+import com.ryan.deployment_tracker.repository.AppUserRepository;
+
 @ExtendWith(MockitoExtension.class)
 public class DeploymentServiceTest{
 
     @Mock 
     private DeploymentRepository deploymentRepository;
 
+    @Mock
+    private AppUserRepository appUserRepository;
+
     @InjectMocks
     private DeploymentService deploymentService;
 
     @Test
     void shouldCreateDeployment() {
+
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_USER"))
+            )
+        );
+
+        AppUser user = new AppUser();
+        user.setUsername("testuser");
+        user.setPassword("password123");
+        user.setRole("USER");
+
+        when(appUserRepository.findByUsername("testuser"))
+            .thenReturn(Optional.of(user));
 
         Deployment deployment = new Deployment(
             null, "Test-app", "development", "1.0.0", "SUCCESS"
@@ -41,6 +68,9 @@ public class DeploymentServiceTest{
         Deployment result = deploymentService.createDeployment(deployment);
 
         assertEquals("Test-app", result.getApplicationName());
+        assertEquals(user, result.getUser());
+
+        verify(appUserRepository).findByUsername("testuser");
         verify(deploymentRepository).save(deployment);
     }
 
@@ -145,5 +175,10 @@ public class DeploymentServiceTest{
         assertThrows(DeploymentNotFoundException.class, () -> deploymentService.updateDeployment(1L, updated));
 
         verify(deploymentRepository, never()).save(any(Deployment.class));
+    }
+
+    @AfterEach
+    void clearSecurityContext() {
+        SecurityContextHolder.clearContext();
     }
 }
