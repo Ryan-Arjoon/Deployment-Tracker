@@ -59,4 +59,8 @@ public class AppUser {
     public String getRole(){
         return role;
     }
+
+    public List<Deployment> getDeployments(){
+        return deployments;
+    }
 }
