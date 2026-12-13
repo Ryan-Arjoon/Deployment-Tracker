@@ -26,7 +26,12 @@ public class DeploymentService{
     }
 
     public List<Deployment> getAllDeployments(){
-        return deploymentRepository.findAll();
+        
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        String username = authentication.getName();
+
+        return deploymentRepository.findByUserUsername(username);
     }
 
     public Deployment createDeployment(Deployment deployment){
