@@ -26,7 +26,12 @@ public class DeploymentService{
     }
 
     public List<Deployment> getAllDeployments(){
-        return deploymentRepository.findAll();
+        
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        String username = authentication.getName();
+
+        return deploymentRepository.findByUserUsername(username);
     }
 
     public Deployment createDeployment(Deployment deployment){
@@ -44,7 +49,12 @@ public class DeploymentService{
     }
 
     public Deployment getDeploymentById(Long id){
-        return deploymentRepository.findById(id)
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        String username = authentication.getName();
+
+        return deploymentRepository.findByIdAndUserUsername(id, username)
             .orElseThrow(() -> new DeploymentNotFoundException(id));
     }
 

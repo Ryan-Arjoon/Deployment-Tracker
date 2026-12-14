@@ -16,9 +16,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-            .csrf(csrf -> csrf
-                .ignoringRequestMatchers("/h2-console/**")
-            )
+            .csrf(csrf -> csrf.disable())
             .headers(headers -> headers
                 .frameOptions(frame -> frame.sameOrigin())
             )
@@ -28,7 +26,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/deployments", "/deployments/**")
                     .hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.POST, "/deployments")
-                    .hasRole("ADMIN")
+                    .hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/deployments/**")
                     .hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/deployments/**")

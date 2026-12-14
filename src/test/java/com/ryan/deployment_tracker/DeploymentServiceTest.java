@@ -77,43 +77,70 @@ public class DeploymentServiceTest{
     @Test
     void shouldGetAllDeployments() {
 
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_USER"))
+            )
+        );
+
         Deployment deployment = new Deployment(
             1L, "Test-app", "development", "1.0.0", "SUCCESS"
         );
 
-        when(deploymentRepository.findAll()).thenReturn(List.of(deployment));
+        when(deploymentRepository.findByUserUsername("testuser")).thenReturn(List.of(deployment));
 
         List<Deployment> result = deploymentService.getAllDeployments();
 
         assertEquals(1, result.size());
         assertEquals("Test-app", result.get(0).getApplicationName());
 
-        verify(deploymentRepository).findAll();
+        verify(deploymentRepository).findByUserUsername("testuser");
     }
 
     @Test
     void shouldGetDeploymentById() {
+
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_USER"))
+            )
+        );
         
         Deployment deployment = new Deployment(
             1L, "Test-app", "development", "1.0.0", "SUCCESS"
         );
 
-        when(deploymentRepository.findById(1L)).thenReturn(Optional.of(deployment));
+        when(deploymentRepository.findByIdAndUserUsername(1L, "testuser")).thenReturn(Optional.of(deployment));
 
         Deployment result = deploymentService.getDeploymentById(1L);
 
         assertEquals("Test-app", result.getApplicationName());
-        verify(deploymentRepository).findById(1l);
+        verify(deploymentRepository).findByIdAndUserUsername(1l, "testuser");
     }
 
     @Test
     void shouldThrowExceptionDeploymentNotFound() {
 
-        when(deploymentRepository.findById(1l)).thenReturn(Optional.empty());
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_USER"))
+            )
+        );
+
+        when(deploymentRepository.findByIdAndUserUsername(1L, "testuser"))
+            .thenReturn(Optional.empty());
 
         assertThrows(
-            DeploymentNotFoundException.class, () -> deploymentService.getDeploymentById(1l)
+            DeploymentNotFoundException.class, () -> deploymentService.getDeploymentById(1L)
         );
+
+        verify(deploymentRepository).findByIdAndUserUsername(1L, "testuser");
     }
 
     @Test
