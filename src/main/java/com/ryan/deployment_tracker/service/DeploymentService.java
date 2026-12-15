@@ -58,26 +58,32 @@ public class DeploymentService{
             .orElseThrow(() -> new DeploymentNotFoundException(id));
     }
 
-    public void deleteDeployment(Long id){
+    public boolean deleteDeployment(Long id){
 
-        if (!deploymentRepository.existsById(id)){
-            throw new DeploymentNotFoundException(id);
-        }
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
 
-        deploymentRepository.deleteById(id);
+        Deployment deployment = deploymentRepository.findByIdAndUserUsername(id, username)
+            .orElseThrow(() -> new DeploymentNotFoundException(id));
+
+        deploymentRepository.delete(deployment);
+        return true;
     }
 
     @Transactional
     public Deployment updateDeployment(Long id, Deployment updatedDeployment){
         
-        Deployment deployment = deploymentRepository.findById(id)
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+
+        Deployment existingDeployment = deploymentRepository.findByIdAndUserUsername(id, username)
             .orElseThrow(() -> new DeploymentNotFoundException(id));
 
-        deployment.setApplicationName(updatedDeployment.getApplicationName());
-        deployment.setEnviornment(updatedDeployment.getEnviornment());
-        deployment.setVersion(updatedDeployment.getVersion());
-        deployment.setStatus(updatedDeployment.getStatus());
+        existingDeployment.setApplicationName(updatedDeployment.getApplicationName());
+        existingDeployment.setEnviornment(updatedDeployment.getEnviornment());
+        existingDeployment.setVersion(updatedDeployment.getVersion());
+        existingDeployment.setStatus(updatedDeployment.getStatus());
 
-        return deploymentRepository.save(deployment);
+        return deploymentRepository.save(existingDeployment);
     }
 }
