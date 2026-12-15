@@ -146,18 +146,37 @@ public class DeploymentServiceTest{
     @Test
     void shouldDeleteDeployment() {
 
-        when(deploymentRepository.existsById(1L)).thenReturn(true);
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+            )
+        );
+
+        Deployment deployment = new Deployment();
+        deployment.setId(1L);
+
+        when(deploymentRepository.findByIdAndUserUsername(1L, "testuser")).thenReturn(Optional.of(deployment));
 
         deploymentService.deleteDeployment(1L);
 
-        verify(deploymentRepository).existsById(1L);
-        verify(deploymentRepository).deleteById(1L);
+        verify(deploymentRepository).findByIdAndUserUsername(1L, "testuser");
+        verify(deploymentRepository).delete(deployment);
     }
 
     @Test
     void shouldThrowExceptionWhenDeletingNonExistentDeployment() {
 
-        when(deploymentRepository.existsById(1L)).thenReturn(false);
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+            )
+        );
+
+        when(deploymentRepository.findByIdAndUserUsername(1L, "testuser")).thenReturn(Optional.empty());
 
         assertThrows(
             DeploymentNotFoundException.class, () -> deploymentService.deleteDeployment(1L)
@@ -169,6 +188,14 @@ public class DeploymentServiceTest{
     @Test
     void shouldUpdateDeployment() {
 
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+            )
+        );
+
         Deployment existing = new Deployment(
             1L, "Old-app", "devleopment", "1.0.0", "SUCCESS"
         );
@@ -177,7 +204,7 @@ public class DeploymentServiceTest{
             null, "New-app", "production", "2.0.0", "SUCCESS"
         );
 
-        when(deploymentRepository.findById(1L)).thenReturn(Optional.of(existing));
+        when(deploymentRepository.findByIdAndUserUsername(1L, "testuser")).thenReturn(Optional.of(existing));
 
         when(deploymentRepository.save(existing)).thenReturn(existing);
 
@@ -186,21 +213,32 @@ public class DeploymentServiceTest{
         assertEquals("New-app", result.getApplicationName());
         assertEquals("production", result.getEnviornment());
         assertEquals("2.0.0", result.getVersion());
+        assertEquals("SUCCESS", result.getStatus());
 
+        verify(deploymentRepository).findByIdAndUserUsername(1L, "testuser");
         verify(deploymentRepository).save(existing);
     }
 
     @Test
     void shouldThrowExceptionWhenUpdatingNonExistentDeployment() {
 
+        SecurityContextHolder.getContext().setAuthentication(
+            new UsernamePasswordAuthenticationToken(
+                "testuser",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+            )
+        );
+
         Deployment updated = new Deployment(
             null, "New-app", "production", "2.0.0", "SUCCESS"
         );
 
-        when(deploymentRepository.findById(1L)).thenReturn(Optional.empty());
+        when(deploymentRepository.findByIdAndUserUsername(1L, "testuser")).thenReturn(Optional.empty());
 
         assertThrows(DeploymentNotFoundException.class, () -> deploymentService.updateDeployment(1L, updated));
 
+        verify(deploymentRepository).findByIdAndUserUsername(1L, "testuser");
         verify(deploymentRepository, never()).save(any(Deployment.class));
     }
 
