@@ -12,10 +12,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 
 import org.junit.jupiter.api.BeforeEach;
 import com.ryan.deployment_tracker.entity.AppUser;
 import com.ryan.deployment_tracker.repository.AppUserRepository;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -77,5 +81,37 @@ class DeploymentControllerTest{
             .content(deploymentJson))
             .andExpect(status().isBadRequest());
         
+    }
+
+    @Test
+    void shouldDeleteDeployment() throws Exception{
+
+        String deploymentJson = """
+            {
+                "applicationName": "delete-test",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        String response = mockMvc.perform(post("/deployments")
+        .with(csrf())
+        .contentType(MediaType.APPLICATION_JSON)
+        .content(deploymentJson))
+        .andExpect(status().isCreated())
+        .andReturn()
+        .getResponse()
+        .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        mockMvc.perform(delete("/deployments/" + id)
+            .with(csrf()))
+            .andExpect(status().isNoContent());
     }
 }
