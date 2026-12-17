@@ -182,4 +182,36 @@ class DeploymentControllerTest{
             .andExpect(jsonPath("$.applicationName").value("get-test"))
             .andExpect(jsonPath("$.enviornment").value("dev"));
     }
+
+    @Test
+    void shouldPreventUserFromGettingAnotherUsersDeployment() throws Exception {
+
+        String deploymentJson = """
+            {
+                "applicationName": "private-test",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+                .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        mockMvc.perform(get("/deployments/" + id)
+            .with(user("otheruser").roles("USER")))
+            .andExpect(status().isNotFound());
+    }
 }
