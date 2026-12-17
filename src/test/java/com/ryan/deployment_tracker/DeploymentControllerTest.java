@@ -14,6 +14,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
 import org.junit.jupiter.api.BeforeEach;
 import com.ryan.deployment_tracker.entity.AppUser;
@@ -147,5 +149,193 @@ class DeploymentControllerTest{
             .with(user("regularuser").roles("USER"))
             .with(csrf()))
             .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void shouldGetDeploymentById() throws Exception{
+
+        String deploymentJson = """
+            {
+                "applicationName": "get-test",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+         Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        mockMvc.perform(get("/deployments/" + id))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.applicationName").value("get-test"))
+            .andExpect(jsonPath("$.enviornment").value("dev"));
+    }
+
+    @Test
+    void shouldPreventUserFromGettingAnotherUsersDeployment() throws Exception {
+
+        String deploymentJson = """
+            {
+                "applicationName": "private-test",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+                .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        mockMvc.perform(get("/deployments/" + id)
+            .with(user("otheruser").roles("USER")))
+            .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void shouldUpdateDeployment() throws Exception {
+
+        String deploymentJson = """
+            {
+                "applicationName": "update-test",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        String updateJson = """
+            {
+                "applicationName": "updated-test",
+                "enviornment": "prod",
+                "version": "2.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        mockMvc.perform(put("/deployments/" + id)
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(updateJson))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.applicationName").value("updated-test"))
+            .andExpect(jsonPath("$.enviornment").value("prod"))
+            .andExpect(jsonPath("$.version").value("2.0.0"));
+    }
+
+    @Test
+    void shouldPreventAdminFromUpdatingAnotherAdminsDeployment() throws Exception {
+        
+        String deploymentJson = """
+            {
+                "applicationName": "private-update",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+            """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        String updateJson = """
+            {
+                "applicationName": "unauthorized-update",
+                "enviornment": "prod",
+                "version": "2.0.0",
+                "status": "SUCCESS"
+            }
+            """;
+
+        mockMvc.perform(put("/deployments/" + id)
+            .with(user("otheradmin").roles("ADMIN"))
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(updateJson))
+            .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void shouldPreventAdminFromDeletingAnotherAdminsDeployment() throws Exception {
+        
+        String deploymentJson = """
+            {
+                "applicationName": "private-delete",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+            """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        mockMvc.perform(delete("/deployments/" + id)
+            .with(user("otheradmin").roles("ADMIN"))
+            .with(csrf()))
+            .andExpect(status().isNotFound());
     }
 }
