@@ -14,6 +14,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
 import org.junit.jupiter.api.BeforeEach;
 import com.ryan.deployment_tracker.entity.AppUser;
@@ -147,5 +148,38 @@ class DeploymentControllerTest{
             .with(user("regularuser").roles("USER"))
             .with(csrf()))
             .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void shouldGetDeploymentById() throws Exception{
+
+        String deploymentJson = """
+            {
+                "applicationName": "get-test",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+         Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        mockMvc.perform(get("/deployments/" + id))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.applicationName").value("get-test"))
+            .andExpect(jsonPath("$.enviornment").value("dev"));
     }
 }
