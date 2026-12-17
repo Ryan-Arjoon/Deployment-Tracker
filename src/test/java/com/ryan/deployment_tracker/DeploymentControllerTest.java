@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 import org.junit.jupiter.api.BeforeEach;
 import com.ryan.deployment_tracker.entity.AppUser;
@@ -113,5 +114,38 @@ class DeploymentControllerTest{
         mockMvc.perform(delete("/deployments/" + id)
             .with(csrf()))
             .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void shouldPreventRegularUserFromDeletingDeployment() throws Exception {
+
+        String deploymentJson = """
+            {
+                "applicationName": "ownership-test",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        mockMvc.perform(delete("/deployments/" + id)
+            .with(user("regularuser").roles("USER"))
+            .with(csrf()))
+            .andExpect(status().isForbidden());
     }
 }
