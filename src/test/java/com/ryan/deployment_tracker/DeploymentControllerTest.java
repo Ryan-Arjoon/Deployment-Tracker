@@ -261,4 +261,81 @@ class DeploymentControllerTest{
             .andExpect(jsonPath("$.enviornment").value("prod"))
             .andExpect(jsonPath("$.version").value("2.0.0"));
     }
+
+    @Test
+    void shouldPreventAdminFromUpdatingAnotherAdminsDeployment() throws Exception {
+        
+        String deploymentJson = """
+            {
+                "applicationName": "private-update",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+            """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        String updateJson = """
+            {
+                "applicationName": "unauthorized-update",
+                "enviornment": "prod",
+                "version": "2.0.0",
+                "status": "SUCCESS"
+            }
+            """;
+
+        mockMvc.perform(put("/deployments/" + id)
+            .with(user("otheradmin").roles("ADMIN"))
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(updateJson))
+            .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void shouldPreventAdminFromDeletingAnotherAdminsDeployment() throws Exception {
+        
+        String deploymentJson = """
+            {
+                "applicationName": "private-delete",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+            """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        mockMvc.perform(delete("/deployments/" + id)
+            .with(user("otheradmin").roles("ADMIN"))
+            .with(csrf()))
+            .andExpect(status().isNotFound());
+    }
 }
