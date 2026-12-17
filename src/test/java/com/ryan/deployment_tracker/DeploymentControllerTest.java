@@ -15,6 +15,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
 import org.junit.jupiter.api.BeforeEach;
 import com.ryan.deployment_tracker.entity.AppUser;
@@ -213,5 +214,51 @@ class DeploymentControllerTest{
         mockMvc.perform(get("/deployments/" + id)
             .with(user("otheruser").roles("USER")))
             .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void shouldUpdateDeployment() throws Exception {
+
+        String deploymentJson = """
+            {
+                "applicationName": "update-test",
+                "enviornment": "dev",
+                "version": "1.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        String response = mockMvc.perform(post("/deployments")
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(deploymentJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+        Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)")
+            .matcher(response);
+
+        matcher.find();
+        Long id = Long.parseLong(matcher.group(1));
+
+        String updateJson = """
+            {
+                "applicationName": "updated-test",
+                "enviornment": "prod",
+                "version": "2.0.0",
+                "status": "SUCCESS"
+            }
+        """;
+
+        mockMvc.perform(put("/deployments/" + id)
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(updateJson))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.applicationName").value("updated-test"))
+            .andExpect(jsonPath("$.enviornment").value("prod"))
+            .andExpect(jsonPath("$.version").value("2.0.0"));
     }
 }
