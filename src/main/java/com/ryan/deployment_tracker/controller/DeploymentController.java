@@ -21,6 +21,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 
 @RestController
 @RequestMapping("/deployments")
@@ -34,18 +38,16 @@ public class DeploymentController{
     }
 
     @GetMapping
-    public List<DeploymentResponse> getAllDeployments(){
+    public Page<DeploymentResponse> getAllDeployments(@PageableDefault(size = 10, sort="id", direction=Sort.Direction.DESC) Pageable pageable){
 
-        return deploymentService.getAllDeployments()
-            .stream()
+        return deploymentService.getAllDeployments(pageable)
             .map(deployment -> new DeploymentResponse(
                 deployment.getId(),
                 deployment.getApplicationName(),
                 deployment.getEnviornment(),
                 deployment.getVersion(),
                 deployment.getStatus()
-            ))
-            .toList();
+            ));
     }
 
     @PostMapping
