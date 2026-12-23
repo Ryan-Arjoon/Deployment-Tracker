@@ -2,6 +2,7 @@ package com.ryan.deployment_tracker;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -24,6 +25,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.junit.jupiter.api.AfterEach;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import com.ryan.deployment_tracker.entity.AppUser;
 import com.ryan.deployment_tracker.repository.AppUserRepository;
@@ -85,18 +90,25 @@ public class DeploymentServiceTest{
             )
         );
 
+        Pageable pageable = PageRequest.of(0, 10);
+
         Deployment deployment = new Deployment(
             1L, "Test-app", "development", "1.0.0", "SUCCESS"
         );
 
-        when(deploymentRepository.findByUserUsername("testuser")).thenReturn(List.of(deployment));
+        Page<Deployment> deployments = new PageImpl<>(
+            List.of(deployment), pageable, 1
+        );
 
-        List<Deployment> result = deploymentService.getAllDeployments();
+        when(deploymentRepository.findByUserUsername("testuser", pageable)).thenReturn(deployments);
 
-        assertEquals(1, result.size());
-        assertEquals("Test-app", result.get(0).getApplicationName());
+        Page<Deployment> result = deploymentService.getAllDeployments(pageable);
 
-        verify(deploymentRepository).findByUserUsername("testuser");
+        assertEquals(1, result.getTotalElements());
+        assertEquals(1, result.getContent().size());
+        assertEquals("Test-app", result.getContent().get(0).getApplicationName());
+
+        verify(deploymentRepository).findByUserUsername("testuser", pageable);
     }
 
     @Test
