@@ -7,6 +7,8 @@ import com.ryan.deployment_tracker.repository.AppUserRepository;
 import com.ryan.deployment_tracker.entity.AppUser;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -25,13 +27,13 @@ public class DeploymentService{
         this.appUserRepository = appUserRepository;
     }
 
-    public List<Deployment> getAllDeployments(){
+    public Page<Deployment> getAllDeployments(Pageable pageable){
         
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         String username = authentication.getName();
 
-        return deploymentRepository.findByUserUsername(username);
+        return deploymentRepository.findByUserUsername(username, pageable);
     }
 
     public Deployment createDeployment(Deployment deployment){
