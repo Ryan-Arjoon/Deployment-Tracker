@@ -85,6 +85,7 @@ public class DeploymentService{
         existingDeployment.setEnviornment(updatedDeployment.getEnviornment());
         existingDeployment.setVersion(updatedDeployment.getVersion());
         existingDeployment.setStatus(updatedDeployment.getStatus());
+        existingDeployment.setDescription(updatedDeployment.getDescription());
 
         return deploymentRepository.save(existingDeployment);
     }
