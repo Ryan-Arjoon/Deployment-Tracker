@@ -65,7 +65,7 @@ public class DeploymentServiceTest{
             .thenReturn(Optional.of(user));
 
         Deployment deployment = new Deployment(
-            null, "Test-app", "development", "1.0.0", "SUCCESS"
+            null, "Test-app", "development", "1.0.0", "SUCCESS", "Test deployment description"
         );
 
         when(deploymentRepository.save(deployment)).thenReturn(deployment);
@@ -74,6 +74,7 @@ public class DeploymentServiceTest{
 
         assertEquals("Test-app", result.getApplicationName());
         assertEquals(user, result.getUser());
+        assertEquals("Test deployment description", result.getDescription());
 
         verify(appUserRepository).findByUsername("testuser");
         verify(deploymentRepository).save(deployment);
@@ -93,7 +94,7 @@ public class DeploymentServiceTest{
         Pageable pageable = PageRequest.of(0, 10);
 
         Deployment deployment = new Deployment(
-            1L, "Test-app", "development", "1.0.0", "SUCCESS"
+            1L, "Test-app", "development", "1.0.0", "SUCCESS", null
         );
 
         Page<Deployment> deployments = new PageImpl<>(
@@ -123,7 +124,7 @@ public class DeploymentServiceTest{
         );
         
         Deployment deployment = new Deployment(
-            1L, "Test-app", "development", "1.0.0", "SUCCESS"
+            1L, "Test-app", "development", "1.0.0", "SUCCESS", null
         );
 
         when(deploymentRepository.findByIdAndUserUsername(1L, "testuser")).thenReturn(Optional.of(deployment));
@@ -209,11 +210,11 @@ public class DeploymentServiceTest{
         );
 
         Deployment existing = new Deployment(
-            1L, "Old-app", "devleopment", "1.0.0", "SUCCESS"
+            1L, "Old-app", "devleopment", "1.0.0", "SUCCESS", null
         );
 
         Deployment updated = new Deployment(
-            null, "New-app", "production", "2.0.0", "SUCCESS"
+            null, "New-app", "production", "2.0.0", "SUCCESS", null
         );
 
         when(deploymentRepository.findByIdAndUserUsername(1L, "testuser")).thenReturn(Optional.of(existing));
@@ -243,7 +244,7 @@ public class DeploymentServiceTest{
         );
 
         Deployment updated = new Deployment(
-            null, "New-app", "production", "2.0.0", "SUCCESS"
+            null, "New-app", "production", "2.0.0", "SUCCESS", null
         );
 
         when(deploymentRepository.findByIdAndUserUsername(1L, "testuser")).thenReturn(Optional.empty());

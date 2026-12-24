@@ -16,6 +16,8 @@ public class CreateDeploymentRequest {
     @NotBlank
     private String status;
 
+    private String description;
+
     public String getApplicationName() {
         return applicationName;
     }
@@ -32,6 +34,10 @@ public class CreateDeploymentRequest {
         return status;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
     public void setApplicationName(String applicationName) {
         this.applicationName = applicationName;
     }
@@ -46,5 +52,9 @@ public class CreateDeploymentRequest {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }

@@ -46,7 +46,8 @@ public class DeploymentController{
                 deployment.getApplicationName(),
                 deployment.getEnviornment(),
                 deployment.getVersion(),
-                deployment.getStatus()
+                deployment.getStatus(),
+                deployment.getDescription()
             ));
     }
 
@@ -59,7 +60,8 @@ public class DeploymentController{
             request.getApplicationName(),
             request.getEnviornment(),
             request.getVersion(),
-            request.getStatus()
+            request.getStatus(),
+            request.getDescription()
         );
 
         Deployment saved = deploymentService.createDeployment(deployment);
@@ -69,7 +71,8 @@ public class DeploymentController{
             saved.getApplicationName(),
             saved.getEnviornment(),
             saved.getVersion(),
-            saved.getStatus()
+            saved.getStatus(),
+            saved.getDescription()
         );
     }
 
@@ -83,7 +86,8 @@ public class DeploymentController{
                 d.getApplicationName(),
                 d.getEnviornment(),
                 d.getVersion(),
-                d.getStatus()
+                d.getStatus(),
+                d.getDescription()
             );
 
             return ResponseEntity.ok(response);
@@ -105,7 +109,8 @@ public class DeploymentController{
             request.getApplicationName(),
             request.getEnviornment(),
             request.getVersion(),
-            request.getStatus()
+            request.getStatus(),
+            request.getDescription()
         );
         
         Deployment updated = deploymentService.updateDeployment(id, deployment);
@@ -115,7 +120,8 @@ public class DeploymentController{
             updated.getApplicationName(),
             updated.getEnviornment(),
             updated.getVersion(),
-            updated.getStatus()
+            updated.getStatus(),
+            updated.getDescription()
         );
             
         return ResponseEntity.ok(response);
