@@ -54,7 +54,8 @@ class DeploymentControllerTest{
                 "applicationName": "deployment-tracker",
                 "enviornment": "dev",
                 "version": "1.0.0",
-                "status": "SUCCESS"
+                "status": "SUCCESS",
+                "description": "Test deployment description"
             }
             """;
 
@@ -64,7 +65,8 @@ class DeploymentControllerTest{
                 .content(deploymentJson))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.applicationName").value("deployment-tracker"))
-                .andExpect(jsonPath("$.enviornment").value("dev"));
+                .andExpect(jsonPath("$.enviornment").value("dev"))
+                .andExpect(jsonPath("$.description").value("Test deployment description"));
     }
 
     @Test
@@ -159,7 +161,8 @@ class DeploymentControllerTest{
                 "applicationName": "get-test",
                 "enviornment": "dev",
                 "version": "1.0.0",
-                "status": "SUCCESS"
+                "status": "SUCCESS",
+                "description": "Test deployment description"
             }
         """;
 
@@ -224,7 +227,8 @@ class DeploymentControllerTest{
                 "applicationName": "update-test",
                 "enviornment": "dev",
                 "version": "1.0.0",
-                "status": "SUCCESS"
+                "status": "SUCCESS",
+                "description": "Original description"
             }
         """;
 
@@ -248,7 +252,8 @@ class DeploymentControllerTest{
                 "applicationName": "updated-test",
                 "enviornment": "prod",
                 "version": "2.0.0",
-                "status": "SUCCESS"
+                "status": "SUCCESS",
+                "description": "Updated description"
             }
         """;
 
@@ -259,7 +264,8 @@ class DeploymentControllerTest{
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.applicationName").value("updated-test"))
             .andExpect(jsonPath("$.enviornment").value("prod"))
-            .andExpect(jsonPath("$.version").value("2.0.0"));
+            .andExpect(jsonPath("$.version").value("2.0.0"))
+            .andExpect(jsonPath("$.description").value("Updated description"));
     }
 
     @Test

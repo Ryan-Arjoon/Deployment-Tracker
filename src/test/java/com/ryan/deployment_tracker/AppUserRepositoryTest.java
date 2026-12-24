@@ -33,7 +33,8 @@ class AppUserRepositoryTest{
             "test-app",
             "dev",
             "1.0",
-            "SUCCESS"
+            "SUCCESS",
+            "Test deployment description"
         );
 
         deployment.setUser(user);
@@ -49,6 +50,10 @@ class AppUserRepositoryTest{
         assertEquals(
             "test-app",
             savedUser.getDeployments().get(0).getApplicationName()
+        );
+        assertEquals(
+            "Test deployment description",
+            savedUser.getDeployments().get(0).getDescription()
         );
     }
 }
