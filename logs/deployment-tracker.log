@@ -1,0 +1,81 @@
+2026-12-24T21:43:02.883-05:00  INFO 17980 --- [deployment-tracker-dev] [main] c.r.d.DeploymentTrackerApplication       : Starting DeploymentTrackerApplication using Java 25.0.2 with PID 17980 (C:\Users\ryana\OneDrive\Documents\Repos\Deployment-Tracker\target\classes started by ryana in C:\Users\ryana\OneDrive\Documents\Repos\Deployment-Tracker)
+2026-12-24T21:43:02.886-05:00 DEBUG 17980 --- [deployment-tracker-dev] [main] c.r.d.DeploymentTrackerApplication       : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-12-24T21:43:02.887-05:00  INFO 17980 --- [deployment-tracker-dev] [main] c.r.d.DeploymentTrackerApplication       : The following 1 profile is active: "dev"
+2026-12-24T21:43:03.824-05:00  INFO 17980 --- [deployment-tracker-dev] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24T21:43:03.890-05:00  INFO 17980 --- [deployment-tracker-dev] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 54 ms. Found 2 JPA repository interfaces.
+2026-12-24T21:43:04.571-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-24T21:43:04.593-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-24T21:43:04.594-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-24T21:43:04.682-05:00  INFO 17980 --- [deployment-tracker-dev] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1733 ms
+2026-12-24T21:43:05.103-05:00  INFO 17980 --- [deployment-tracker-dev] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-24T21:43:05.341-05:00  INFO 17980 --- [deployment-tracker-dev] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:./data/deploymentdb user=SA
+2026-12-24T21:43:05.344-05:00  INFO 17980 --- [deployment-tracker-dev] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-24T21:43:05.357-05:00  INFO 17980 --- [deployment-tracker-dev] [main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:file:./data/deploymentdb (H2 2.4)
+2026-12-24T21:43:05.472-05:00  WARN 17980 --- [deployment-tracker-dev] [main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-12-24T21:43:05.531-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.027s)
+2026-12-24T21:43:05.539-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 2
+2026-12-24T21:43:05.544-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-24T21:43:05.682-05:00  INFO 17980 --- [deployment-tracker-dev] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-24T21:43:05.758-05:00  INFO 17980 --- [deployment-tracker-dev] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-24T21:43:06.239-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24T21:43:06.352-05:00  INFO 17980 --- [deployment-tracker-dev] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:file:./data/deploymentdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: DEPLOYMENTDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-24T21:43:08.514-05:00  INFO 17980 --- [deployment-tracker-dev] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24T21:43:08.585-05:00  INFO 17980 --- [deployment-tracker-dev] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24T21:43:08.740-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-24T21:43:09.230-05:00  WARN 17980 --- [deployment-tracker-dev] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24T21:43:09.398-05:00 TRACE 17980 --- [deployment-tracker-dev] [main] eGlobalAuthenticationAutowiredConfigurer : Eagerly initializing {org.springframework.boot.security.autoconfigure.web.servlet.ServletWebSecurityAutoConfiguration$EnableWebSecurityConfiguration=org.springframework.boot.security.autoconfigure.web.servlet.ServletWebSecurityAutoConfiguration$EnableWebSecurityConfiguration@35ec3604}
+2026-12-24T21:43:09.415-05:00  INFO 17980 --- [deployment-tracker-dev] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-12-24T21:43:09.703-05:00 DEBUG 17980 --- [deployment-tracker-dev] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-12-24T21:43:10.328-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:./data/deploymentdb'
+2026-12-24T21:43:10.537-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-24T21:43:10.730-05:00  INFO 17980 --- [deployment-tracker-dev] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-24T21:43:10.744-05:00  INFO 17980 --- [deployment-tracker-dev] [main] c.r.d.DeploymentTrackerApplication       : Started DeploymentTrackerApplication in 8.377 seconds (process running for 8.835)
+2026-12-24T21:44:39.050-05:00  INFO 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-24T21:44:39.051-05:00  INFO 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-24T21:44:39.054-05:00  INFO 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-24T21:44:39.093-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Trying to match request against DefaultSecurityFilterChain defined as 'securityFilterChain' in [class path resource [com/ryan/deployment_tracker/SecurityConfig.class]] matching [any request] and having filters [DisableEncodeUrl, WebAsyncManagerIntegration, SecurityContextHolder, HeaderWriter, Logout, BasicAuthentication, RequestCacheAware, SecurityContextHolderAwareRequest, AnonymousAuthentication, ExceptionTranslation, Authorization] (1/1)
+2026-12-24T21:44:39.095-05:00 DEBUG 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing POST /deployments
+2026-12-24T21:44:39.100-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking DisableEncodeUrlFilter (1/11)
+2026-12-24T21:44:39.106-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking WebAsyncManagerIntegrationFilter (2/11)
+2026-12-24T21:44:39.110-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking SecurityContextHolderFilter (3/11)
+2026-12-24T21:44:39.115-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking HeaderWriterFilter (4/11)
+2026-12-24T21:44:39.118-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking LogoutFilter (5/11)
+2026-12-24T21:44:39.120-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.s.w.a.logout.LogoutFilter            : Did not match request to Or [PathPattern [GET /logout], PathPattern [POST /logout], PathPattern [PUT /logout], PathPattern [DELETE /logout]]
+2026-12-24T21:44:39.121-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking BasicAuthenticationFilter (6/11)
+2026-12-24T21:44:39.129-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.s.w.a.www.BasicAuthenticationFilter  : Found username 'admin' in Basic Authorization header
+2026-12-24T21:44:39.130-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] w.c.HttpSessionSecurityContextRepository : No HttpSession currently exists
+2026-12-24T21:44:39.131-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] .s.s.w.c.SupplierDeferredSecurityContext : Created SecurityContextImpl [Null authentication]
+2026-12-24T21:44:39.131-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] .s.s.w.c.SupplierDeferredSecurityContext : Created SecurityContextImpl [Null authentication]
+2026-12-24T21:44:39.134-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.s.authentication.ProviderManager     : Authenticating request with DaoAuthenticationProvider (1/1)
+2026-12-24T21:44:39.355-05:00 DEBUG 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.s.a.dao.DaoAuthenticationProvider    : Authenticated user
+2026-12-24T21:44:39.359-05:00 DEBUG 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.s.w.a.www.BasicAuthenticationFilter  : Set SecurityContextHolder to UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=admin, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=0:0:0:0:0:0:0:1, SessionId=null], Granted Authorities=[ROLE_ADMIN, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-25T02:44:39.355681900Z]]]
+2026-12-24T21:44:39.359-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking RequestCacheAwareFilter (7/11)
+2026-12-24T21:44:39.360-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.s.w.s.HttpSessionRequestCache        : matchingRequestParameterName is required for getMatchingRequest to lookup a value, but not provided
+2026-12-24T21:44:39.360-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking SecurityContextHolderAwareRequestFilter (8/11)
+2026-12-24T21:44:39.362-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking AnonymousAuthenticationFilter (9/11)
+2026-12-24T21:44:39.363-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking ExceptionTranslationFilter (10/11)
+2026-12-24T21:44:39.364-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Invoking AuthorizationFilter (11/11)
+2026-12-24T21:44:39.367-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] estMatcherDelegatingAuthorizationManager : Authorizing POST /deployments
+2026-12-24T21:44:39.369-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] estMatcherDelegatingAuthorizationManager : Checking authorization on POST /deployments using AuthorityAuthorizationManager[authorities=[ROLE_ADMIN, ROLE_USER]]
+2026-12-24T21:44:39.369-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.s.w.a.AnonymousAuthenticationFilter  : Did not set SecurityContextHolder since already authenticated UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=admin, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=0:0:0:0:0:0:0:1, SessionId=null], Granted Authorities=[ROLE_ADMIN, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-25T02:44:39.355681900Z]]]
+2026-12-24T21:44:39.374-05:00 DEBUG 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured POST /deployments
+2026-12-24T21:44:39.472-05:00 DEBUG 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] c.r.d.service.DeploymentService          : Starting createDeployment method for user: admin
+2026-12-24T21:44:39.472-05:00  INFO 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] c.r.d.service.DeploymentService          : Creating deployment for user: admin
+2026-12-24T21:44:39.572-05:00  INFO 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] c.r.d.service.DeploymentService          : Deployment created successfully with ID: 2
+2026-12-24T21:44:39.598-05:00 TRACE 17980 --- [deployment-tracker-dev] [http-nio-8081-exec-1] o.s.s.w.header.writers.HstsHeaderWriter  : Not injecting HSTS header since it did not match request to [Is Secure]
+2026-12-24T21:47:27.564-05:00  INFO 17980 --- [deployment-tracker-dev] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-24T21:47:27.574-05:00  INFO 17980 --- [deployment-tracker-dev] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-24T21:47:27.583-05:00  INFO 17980 --- [deployment-tracker-dev] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24T21:47:27.587-05:00  INFO 17980 --- [deployment-tracker-dev] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-24T21:47:27.646-05:00  INFO 17980 --- [deployment-tracker-dev] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
