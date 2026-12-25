@@ -9,6 +9,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,6 +23,7 @@ public class DeploymentService{
     
     private final DeploymentRepository deploymentRepository;
     private final AppUserRepository appUserRepository;
+    private static final Logger logger = LoggerFactory.getLogger(DeploymentService.class);
 
     public DeploymentService(DeploymentRepository deploymentRepository, AppUserRepository appUserRepository){
         this.deploymentRepository = deploymentRepository;
@@ -33,6 +36,8 @@ public class DeploymentService{
 
         String username = authentication.getName();
 
+        logger.info("Fetching deployments for user: {}", username);
+
         return deploymentRepository.findByUserUsername(username, pageable);
     }
 
@@ -42,12 +47,19 @@ public class DeploymentService{
 
         String username = authentication.getName();
 
+        logger.debug("Starting createDeployment method for user: {}", username);
+        logger.info("Creating deployment for user: {}", username);
+
         AppUser user = appUserRepository.findByUsername(username)
             .orElseThrow( () -> new RuntimeException("User not found"));
 
         deployment.setUser(user);
 
-        return deploymentRepository.save(deployment);
+        Deployment savedDeployment = deploymentRepository.save(deployment);
+
+        logger.info("Deployment created successfully with ID: {}", savedDeployment.getId());
+        
+        return savedDeployment;
     }
 
     public Deployment getDeploymentById(Long id){
@@ -55,6 +67,8 @@ public class DeploymentService{
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         String username = authentication.getName();
+
+        logger.info("Fetching deployment with ID: {} for user: {}", id, username);
 
         return deploymentRepository.findByIdAndUserUsername(id, username)
             .orElseThrow(() -> new DeploymentNotFoundException(id));
@@ -65,10 +79,15 @@ public class DeploymentService{
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
 
+        logger.info("Deleting deployment with ID: {} for user: {}", id, username);
+
         Deployment deployment = deploymentRepository.findByIdAndUserUsername(id, username)
             .orElseThrow(() -> new DeploymentNotFoundException(id));
 
         deploymentRepository.delete(deployment);
+
+        logger.info("Deployment deleted successfully with ID: {}", id);
+
         return true;
     }
 
@@ -77,6 +96,8 @@ public class DeploymentService{
         
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
+
+        logger.info("Updating deployment with ID: {} for user: {}", id, username);
 
         Deployment existingDeployment = deploymentRepository.findByIdAndUserUsername(id, username)
             .orElseThrow(() -> new DeploymentNotFoundException(id));
@@ -87,6 +108,10 @@ public class DeploymentService{
         existingDeployment.setStatus(updatedDeployment.getStatus());
         existingDeployment.setDescription(updatedDeployment.getDescription());
 
-        return deploymentRepository.save(existingDeployment);
+        Deployment savedDeployment = deploymentRepository.save(existingDeployment);
+        
+        logger.info("Deployment updated successfully with ID: {}", id);
+
+        return savedDeployment;
     }
 }
