@@ -63,3 +63,11 @@ kubectl get pods -n dev
 kubectl get deployments -n dev
 kubectl rollout history deployment/deployment-tracker -n prod
 ```
+# Metrics
+```
+docker run -d --name prometheus -p 9090:9090 -v "${PWD}/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml" prom/prometheus
+docker run -d --name grafana -p 3000:3000 grafana/grafana
+http://localhost:9090
+http://localhost:3000
+
+```
