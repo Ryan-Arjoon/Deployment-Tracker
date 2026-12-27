@@ -23,6 +23,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/error").permitAll()
                 .requestMatchers("/h2-console/**").permitAll()
+                .requestMatchers("/actuator/prometheus")
+                    .permitAll()
                 .requestMatchers(HttpMethod.GET, "/deployments", "/deployments/**")
                     .hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.POST, "/deployments")
