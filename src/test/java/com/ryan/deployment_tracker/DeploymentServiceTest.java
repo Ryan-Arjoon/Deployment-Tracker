@@ -32,6 +32,7 @@ import org.springframework.data.domain.Pageable;
 
 import com.ryan.deployment_tracker.entity.AppUser;
 import com.ryan.deployment_tracker.repository.AppUserRepository;
+import com.ryan.deployment_tracker.kafka.DeploymentEventProducer;
 
 @ExtendWith(MockitoExtension.class)
 public class DeploymentServiceTest{
@@ -41,6 +42,9 @@ public class DeploymentServiceTest{
 
     @Mock
     private AppUserRepository appUserRepository;
+
+    @Mock
+    private DeploymentEventProducer deploymentEventProducer;
 
     @InjectMocks
     private DeploymentService deploymentService;
