@@ -1,6 +1,8 @@
 package com.ryan.deployment_tracker.service;
 
 import com.ryan.deployment_tracker.repository.DeploymentRepository;
+import com.ryan.deployment_tracker.event.DeploymentCreatedEvent;
+import com.ryan.deployment_tracker.kafka.DeploymentEventProducer;
 import com.ryan.deployment_tracker.entity.Deployment;
 import com.ryan.deployment_tracker.exception.DeploymentNotFoundException;
 import com.ryan.deployment_tracker.repository.AppUserRepository;
@@ -24,10 +26,12 @@ public class DeploymentService{
     private final DeploymentRepository deploymentRepository;
     private final AppUserRepository appUserRepository;
     private static final Logger logger = LoggerFactory.getLogger(DeploymentService.class);
+    private final DeploymentEventProducer deploymentEventProducer;
 
-    public DeploymentService(DeploymentRepository deploymentRepository, AppUserRepository appUserRepository){
+    public DeploymentService(DeploymentRepository deploymentRepository, AppUserRepository appUserRepository, DeploymentEventProducer deploymentEventProducer){
         this.deploymentRepository = deploymentRepository;
         this.appUserRepository = appUserRepository;
+        this.deploymentEventProducer = deploymentEventProducer;
     }
 
     public Page<Deployment> getAllDeployments(Pageable pageable){
@@ -59,6 +63,16 @@ public class DeploymentService{
 
         logger.info("Deployment created successfully with ID: {}", savedDeployment.getId());
         
+        DeploymentCreatedEvent event = new DeploymentCreatedEvent(
+            savedDeployment.getId(),
+            savedDeployment.getApplicationName(),
+            savedDeployment.getEnviornment(),
+            savedDeployment.getVersion(),
+            savedDeployment.getStatus()
+        );
+
+        deploymentEventProducer.sendDeploymentCreatedEvent(event);
+
         return savedDeployment;
     }
 
